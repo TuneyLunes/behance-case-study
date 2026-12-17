@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project name — case study</title>
+<style>
+/* Behance case starter.
+   Every frame is a 4:3 <section class="plate">, all sizes in cqw: a frame scales like a picture.
+   Replace the palette, fonts, texts and the .ph placeholders with the project's own material.
+   ?lang=ru|en picks the language, ?slice=1 hides the language switch for slicing. */
+:root { --paper: #f1ece2; --card: #fbf8f2; --ink: #1d1b22; --dim: #6a6570; --accent: #d4472b; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #111; -webkit-text-size-adjust: 100%; }
+body { font: 400 16px/1.5 Inter, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+html[lang="ru"] [lang="en"], html[lang="en"] [lang="ru"] { display: none !important; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+body, h1, h2, h3, b { font-variant-numeric: lining-nums; }
+p { text-wrap: pretty; }
+.stack { max-width: 1400px; margin: 0 auto; }
+
+/* frame */
+.plate { position: relative; width: 100%; aspect-ratio: 4 / 3; container-type: inline-size; overflow: clip; background: var(--paper); color: var(--ink); isolation: isolate; }
+.plate > * { position: absolute; }
+.plate.dark { background: var(--ink); color: var(--paper); }
+.kick { top: 3.4cqw; left: 3.6cqw; z-index: 5; font: 600 .95cqw/1 inherit; letter-spacing: .14em; text-transform: uppercase; }
+.kick i { display: inline-block; width: 1.9cqw; height: .18cqw; margin: 0 .9cqw .25cqw 0; background: currentColor; vertical-align: middle; }
+.h { font: 600 3.1cqw/1.14 Georgia, serif; letter-spacing: -.03em; }
+.lead { font-size: 1.45cqw; line-height: 1.55; }
+.h + .lead, .lead + .lead { margin-top: 1.5cqw; }
+.cap { font-size: 1.1cqw; line-height: 1.45; color: var(--dim); margin-top: 1cqw; }
+.dark .cap { color: rgb(241 236 226 / .7); }
+
+/* placeholder for a picture: replace with <img> */
+.ph { background: repeating-linear-gradient(135deg, #e4ddd0 0 1cqw, #ebe5da 1cqw 2cqw); display: grid; place-items: center; color: var(--dim); font-size: 1.1cqw; letter-spacing: .1em; text-transform: uppercase; }
+.dark .ph { background: repeating-linear-gradient(135deg, #2a2731 0 1cqw, #302d38 1cqw 2cqw); }
+
+/* opening frame */
+.p-cover .ph { inset: 0; }
+.p-cover .tx { left: 3.6cqw; bottom: 7cqw; width: 46cqw; z-index: 2; }
+.p-cover h1 { font: 600 9cqw/.9 Georgia, serif; letter-spacing: -.05em; }
+.p-cover .lead { margin-top: 2.4cqw; max-width: 36cqw; }
+
+/* where it started: text and facts left, picture right */
+.p-start .tx { left: 3.6cqw; top: 9cqw; width: 40cqw; }
+.p-start dl { left: 3.6cqw; bottom: 4cqw; width: 40cqw; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw 2.4cqw; font-size: 1.15cqw; line-height: 1.45; }
+.p-start dt { color: var(--dim); margin-bottom: .3cqw; }
+.p-start .ph { right: 0; top: 0; width: 50cqw; height: 75cqw; }
+
+/* search: three options */
+.p-search .tx { left: 3.6cqw; top: 9cqw; width: 46cqw; }
+.p-search .row { left: 3.6cqw; right: 3.6cqw; top: 27cqw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+.p-search figure .ph { position: static; height: 33cqw; }
+.p-search figcaption { font-size: 1.1cqw; margin-top: 1cqw; color: var(--dim); }
+.p-search figcaption b { color: var(--ink); font-weight: 600; }
+
+/* before -> after */
+.p-ba .tx { left: 3.6cqw; top: 9cqw; width: 40cqw; }
+.p-ba .was { left: 3.6cqw; bottom: 3.6cqw; width: 40cqw; height: 36cqw; }
+.p-ba .now { right: 3.6cqw; top: 3.6cqw; width: 48cqw; height: 67.8cqw; }
+.p-ba .tag { z-index: 2; font-size: .95cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: .5cqw .8cqw; }
+.p-ba .t1 { left: 3.6cqw; bottom: 39.6cqw; } .p-ba .t2 { right: 3.6cqw; top: 3.6cqw; background: var(--accent); }
+
+/* system: palette */
+.p-sys .tx { left: 3.6cqw; top: 9cqw; width: 42cqw; }
+.p-sys .sw { left: 3.6cqw; right: 3.6cqw; bottom: 3.6cqw; height: 30cqw; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1.2cqw; }
+.p-sys .sw div { padding: 1.6cqw; font-size: 1.1cqw; display: flex; flex-direction: column; justify-content: flex-end; }
+.p-sys .sw b { font-size: 1.5cqw; font-weight: 600; }
+
+/* animated frame: three states crossfade, captured by gif.py */
+.p-anim .tx { left: 3.6cqw; top: 9cqw; width: 34cqw; }
+.p-anim .st { right: 3.6cqw; top: 3.6cqw; width: 54cqw; height: 67.8cqw; transition: none; }
+.p-anim .st ~ .st { opacity: 0; }
+.p-anim .steps { left: 3.6cqw; bottom: 4cqw; display: flex; gap: 2.4cqw; font-size: 1.15cqw; }
+.p-anim .steps > span { opacity: .4; } .p-anim .steps > span.on { opacity: 1; font-weight: 600; }
+
+/* final frame */
+.p-end .tx { left: 3.6cqw; top: 9cqw; width: 52cqw; }
+.p-end h2 { font: 600 7cqw/.95 Georgia, serif; letter-spacing: -.04em; }
+.p-end .lead { margin-top: 2.4cqw; max-width: 44cqw; }
+.p-end dl { left: 3.6cqw; bottom: 4cqw; display: grid; grid-template-columns: auto auto; gap: 1cqw 3cqw; font-size: 1.4cqw; }
+.p-end dt { color: rgb(241 236 226 / .6); }
+
+/* language switch, hidden when slicing */
+.lang { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 4px; background: #000a; padding: 4px; border-radius: 99px; }
+.lang button { border: 0; background: none; color: #fff; font: 600 13px/1 system-ui; padding: 8px 12px; border-radius: 99px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #fff; color: #000; }
+.slice .lang { display: none; }
+</style>
+</head>
+<body>
+<main class="stack">
+
+<section class="plate p-cover" data-slice="01-cover">
+  <div class="ph">Hero picture of the project</div>
+  <div class="tx">
+    <h1>Project</h1>
+    <p class="lead"><span lang="en">One line: what this is and for whom.</span><span lang="ru">Одна фраза: что это и для кого.</span></p>
+  </div>
+</section>
+
+<section class="plate p-start" data-slice="02-start">
+  <div class="kick"><i></i><span lang="en">The task</span><span lang="ru">Задача</span></div>
+  <div class="tx">
+    <h2 class="h"><span lang="en">A full-sentence heading about how the project started</span><span lang="ru">Заголовок целой фразой о том, с чего начался проект</span></h2>
+    <p class="lead"><span lang="en">The client's request or the author's question, in concrete words. Never invented: ask the author if unsure.</span><span lang="ru">Запрос клиента или вопрос автора, конкретно. Не выдумывать: если не ясно, спросить автора.</span></p>
+  </div>
+  <dl>
+    <div><dt><span lang="en">Client</span><span lang="ru">Клиент</span></dt><dd>Name, city</dd></div>
+    <div><dt><span lang="en">Year</span><span lang="ru">Год</span></dt><dd>2026</dd></div>
+    <div><dt><span lang="en">Role</span><span lang="ru">Роль</span></dt><dd><span lang="en">Logo, identity</span><span lang="ru">Логотип, стиль</span></dd></div>
+    <div><dt><span lang="en">Carriers</span><span lang="ru">Носители</span></dt><dd><span lang="en">Packaging, signage</span><span lang="ru">Упаковка, вывеска</span></dd></div>
+  </dl>
+  <div class="ph">Picture</div>
+</section>
+
+<section class="plate p-search" data-slice="03-search">
+  <div class="kick"><i></i><span lang="en">Search</span><span lang="ru">Поиск</span></div>
+  <div class="tx"><h2 class="h"><span lang="en">Three directions, and why two were dropped</span><span lang="ru">Три направления и почему два отпали</span></h2></div>
+  <div class="row">
+    <figure><div class="ph">Option</div><figcaption><b><span lang="en">Option A.</span><span lang="ru">Вариант А.</span></b> <span lang="en">Why it was dropped.</span><span lang="ru">Почему отпал.</span></figcaption></figure>
+    <figure><div class="ph">Option</div><figcaption><b><span lang="en">Option B.</span><span lang="ru">Вариант Б.</span></b> <span lang="en">Why it was dropped.</span><span lang="ru">Почему отпал.</span></figcaption></figure>
+    <figure><div class="ph">Option</div><figcaption><b><span lang="en">Option C.</span><span lang="ru">Вариант В.</span></b> <span lang="en">Why it won.</span><span lang="ru">Почему выбран.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="plate p-ba" data-slice="04-before-after">
+  <div class="tx">
+    <h2 class="h"><span lang="en">What changed after the first round</span><span lang="ru">Что изменилось после первого круга</span></h2>
+    <p class="lead"><span lang="en">The feedback in one sentence, then the decision it led to.</span><span lang="ru">Отзыв одной фразой и решение, к которому он привёл.</span></p>
+  </div>
+  <span class="tag t1"><span lang="en">Before</span><span lang="ru">Было</span></span>
+  <div class="ph was">Early version</div>
+  <span class="tag t2"><span lang="en">After</span><span lang="ru">Стало</span></span>
+  <div class="ph now">Final version</div>
+</section>
+
+<section class="plate p-sys" data-slice="05-system">
+  <div class="kick"><i></i><span lang="en">System</span><span lang="ru">Система</span></div>
+  <div class="tx">
+    <h2 class="h"><span lang="en">The rules that never change</span><span lang="ru">Правила, которые не меняются</span></h2>
+    <p class="lead"><span lang="en">Why the form is like this, how layouts are built, what stays fixed on every carrier.</span><span lang="ru">Почему форма такая, как строятся макеты, что неизменно на любом носителе.</span></p>
+  </div>
+  <div class="sw">
+    <div style="background:var(--ink);color:var(--paper)"><b>Ink</b>#1D1B22</div>
+    <div style="background:var(--accent);color:#fff"><b>Accent</b>#D4472B</div>
+    <div style="background:var(--card)"><b>Card</b>#FBF8F2</div>
+    <div style="background:#c9c1b2"><b>Stone</b>#C9C1B2</div>
+  </div>
+</section>
+
+<section class="plate p-anim" data-slice="06-process" data-anim="steps">
+  <div class="tx">
+    <h2 class="h"><span lang="en">From sketch to final in three steps</span><span lang="ru">От наброска к чистовику в три шага</span></h2>
+    <p class="cap"><span lang="en">This frame becomes a GIF: python scripts/gif.py &lt;url&gt; steps 06-process en out.gif</span><span lang="ru">Этот кадр становится гифкой: python scripts/gif.py &lt;url&gt; steps 06-process ru out.gif</span></p>
+  </div>
+  <div class="ph st">Sketch</div>
+  <div class="ph st" style="background:#e9d7cf">Shapes</div>
+  <div class="ph st" style="background:#dfe6dc">Final</div>
+  <div class="steps"><span class="on"><span lang="en">Sketch</span><span lang="ru">Набросок</span></span><span><span lang="en">Shapes</span><span lang="ru">Формы</span></span><span><span lang="en">Final</span><span lang="ru">Чистовик</span></span></div>
+</section>
+
+<section class="plate dark p-end" data-slice="07-end">
+  <div class="kick"><i></i>Project · 2026</div>
+  <div class="tx">
+    <h2><span lang="en">Thank you for watching</span><span lang="ru">Спасибо за просмотр</span></h2>
+    <p class="lead"><span lang="en">What I do and where, in one sentence.</span><span lang="ru">Чем я занимаюсь и где, одной фразой.</span></p>
+  </div>
+  <dl><dt><span lang="en">Site</span><span lang="ru">Сайт</span></dt><dd>example.com</dd><dt>Email</dt><dd>hello@example.com</dd></dl>
+</section>
+
+</main>
+
+<div class="lang" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
+
+<script>
+/* typographer: non-breaking space after short words and before dashes, thin space in numbers, no orphan last word */
+(() => {
+  const NB = ' ', NNB = ' ';
+  const short = /(?<=^|[\s(«„"])((?:[А-Яа-яЁёA-Za-z]{1,2})|но|да|не|ни|на|по|за|из|от|до|без|для|под|над|про|что|как|или|the|and|for|its|you|to|of|in|on|at|by|an|a|is)[ \t\n]+/g;
+  const fix = (s) => s.replace(short, (m, w) => w + NB)
+    .replace(/\s+(—|–)\s/g, NB + '$1 ').replace(/(\d)\s(\d{3})/g, '$1' + NNB + '$2');
+  const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) if (n.nodeValue.trim() && !n.parentElement.closest('dl,.cap')) n.nodeValue = fix(n.nodeValue);
+  for (const el of document.querySelectorAll('main p > span, main h2 > span')) {
+    const last = [...el.childNodes].reverse().find(x => x.nodeType === 3 && x.nodeValue.trim());
+    if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+\s*)$/, NB + '$1');
+  }
+})();
+/* animation hook for gif.py: __anim(name, t) sets the state at second t; __animLen[name] is the loop length */
+(() => {
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  // n states, each holds `hold` seconds, then a `fade` seconds crossfade, looping
+  const mix = (n, hold, fade, t) => {
+    const per = hold + fade, T = n * per; t = ((t % T) + T) % T;
+    const i = Math.floor(t / per), u = t - i * per, k = ease((u - hold) / fade);
+    return Array.from({ length: n }, (_, j) => j === i ? 1 - k : j === (i + 1) % n ? k : 0);
+  };
+  window.__anim = (name, t) => {
+    const p = document.querySelector(`[data-anim="${name}"]`);
+    if (name === 'steps') {
+      const w = mix(3, 1.6, .9, t);
+      p.querySelectorAll('.st').forEach((el, j) => el.style.opacity = w[j]);
+      p.querySelectorAll('.steps > span').forEach((el, j) => el.classList.toggle('on', w[j] >= .5));
+    }
+  };
+  window.__animLen = { steps: 3 * 2.5 };
+  // live preview in the browser
+  if (!new URLSearchParams(location.search).has('slice')) { const t0 = performance.now(); const tick = () => { __anim('steps', (performance.now() - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+})();
+/* language: ?lang=xx, else the saved choice */
+(() => {
+  const html = document.documentElement, q = new URLSearchParams(location.search);
+  let lang = q.get('lang'); if (!lang) { try { lang = localStorage.getItem('case.lang'); } catch (e) {} }
+  const set = (l, keep) => { html.lang = l; for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === l)); if (keep) try { localStorage.setItem('case.lang', l); } catch (e) {} };
+  set(lang === 'ru' ? 'ru' : 'en');
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) set(b.dataset.lang, true); });
+  if (q.has('slice')) html.classList.add('slice');
+})();
+</script>
+</body>
+</html>
