@@ -1,56 +1,90 @@
 # Behance Case Study: an agent skill
 
-An agent skill for Claude Code, Codex and other agents that read `SKILL.md`. It turns a design project into a Behance case study: the story, 4:3 frames laid out in code, GIF animations, a photo cover and the field texts, then uploads it all through the Behance editor in your own browser.
+**Turn a design project into a finished Behance case.** The agent asks about the project, writes the story, lays out 4:3 frames in code, renders GIFs, makes a photo cover, writes the title and tags, and uploads it all through the Behance editor in your own browser.
 
-Made by **Alexey Borodin**, a logo and brand identity designer from Rostov-on-Don. About the skill in Russian, with examples: **[logo-rostov.ru/skill-behance](https://logo-rostov.ru/skill-behance)**. Portfolio: [behance.net/borodin](https://www.behance.net/borodin).
+Works with Claude Code, Codex and other agents that read `SKILL.md`. Free, MIT.
 
-[Русская версия](README.ru.md)
+![The AKSI MEADERY case built with this skill, frame by frame](docs/demo.gif)
 
-![Frames of the AKSI MEADERY case built with this skill](docs/example-aksi-frames.jpg)
+Made by **Alexey Borodin**, logo and brand identity designer. Examples and details in Russian: **[logo-rostov.ru/skill-behance](https://logo-rostov.ru/skill-behance)** · Portfolio: [behance.net/borodin](https://www.behance.net/borodin) · [Русская версия](README.ru.md)
 
-## What it does
+## Quick start
 
-- **Asks first**: what to show, languages, the author's role, how the project started. It does not invent facts, numbers or clients.
-- **Writes the story**: where it started, the search, before → after, the system of rules, carriers, the final frame with contacts.
-- **Lays out frames in HTML/CSS** in the project's own style. Each frame is 4:3 and sized in container units, so it scales like a picture. Two languages on one page.
-- **Slices** the page into 1920 px JPEG frames for each language and checks it at 1400 and 390 px.
-- **Renders GIFs** from an animated frame. Behance plays GIFs inline and in a loop; video gets a 16:9 player and no autoplay.
-- **Makes the cover**: one juicy photo or render with the mark on a real object, 2134×1669, previewed in your portfolio grid.
-- **Writes the fields**: title (up to 55 characters, or Behance will not save), description, tags, categories.
-- **Uploads** through the Behance editor in your signed-in browser (Claude in Chrome or other browser tools). It checks that every file finished uploading and that the frames are in order. It never publishes without your "go".
+**1. Install**, in Claude Code:
 
-## Examples
+```
+/plugin marketplace add TuneyLunes/behance-case-study
+/plugin install behance-case-study@logo-rostov
+```
 
-- AKSI MEADERY, mead labels: [behance.net/gallery/158172037](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design). An old project rebuilt with this skill.
-- RTA, agro company brand book: [behance.net/gallery/259994709](https://www.behance.net/gallery/259994709/RTA)
+Other ways are under [Install](#install).
 
-| Cover | GIF frame |
+**2. Open your project folder** with the agent: final files, early versions, photos of the printed result.
+
+**3. Say:**
+
+> Make a Behance case from this project
+
+The agent asks a few questions first (what to show, your role, how the project started), then builds the case page and shows it to you. Nothing goes to Behance until you say so.
+
+## What you get
+
+| | |
 |---|---|
-| ![AKSI cover](docs/example-aksi-cover.jpg) | ![Flavours GIF](docs/example-aksi-flavours.gif) |
+| ![AKSI MEADERY cover](docs/example-aksi-cover.jpg) | ![Flavours GIF](docs/example-aksi-flavours.gif) |
+| **A photo cover** at 2134×1669, checked in your portfolio grid | **GIFs** that play inline and loop on Behance |
+
+![Frames of the AKSI MEADERY case](docs/example-aksi-frames.jpg)
+
+Live results:
+- **AKSI MEADERY**, mead labels: an old project with stock mockups, rebuilt in place. [See it on Behance](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design)
+- **RTA**, brand book for an agricultural company. [See it on Behance](https://www.behance.net/gallery/259994709/RTA)
+
+## What the agent does
+
+1. **Asks first**: what to show, languages, your role, how the project started. It does not invent facts, numbers or clients.
+2. **Writes the story**: where it started, the search, before and after, the rules of the system, carriers, a final frame with contacts.
+3. **Lays out frames in HTML/CSS** in the project's own style. Every frame is 4:3 and sized in container units, so it scales like a picture. Two languages on one page.
+4. **Slices** the page into 1920 px frames for each language and checks it at 1400 and 390 px.
+5. **Renders GIFs** from animated frames. Behance plays GIFs inline and in a loop; video gets a 16:9 player and no autoplay.
+6. **Makes the cover**: one juicy photo or render with the mark on a real object, no captions. See [references/covers.md](references/covers.md).
+7. **Writes the fields**: title (up to 55 characters, or Behance will not save), description, tags, categories.
+8. **Uploads** through the Behance editor in your signed-in browser, checks that every file finished uploading and that the frames are in order. It saves a draft and publishes only on your word.
 
 ## Install
 
-Claude Code, for all projects:
+**Claude Code, as a plugin** (updates with `/plugin`):
+
+```
+/plugin marketplace add TuneyLunes/behance-case-study
+/plugin install behance-case-study@logo-rostov
+```
+
+**Claude Code, as a personal skill:**
 
 ```bash
 git clone https://github.com/TuneyLunes/behance-case-study ~/.claude/skills/behance-case-study
 ```
 
-Or with the skills CLI:
+**Skills CLI:**
 
 ```bash
 npx skills add TuneyLunes/behance-case-study
 ```
 
-Codex: clone into `~/.codex/skills/behance-case-study`.
+**Codex:**
 
-Then ask the agent: "Make a Behance case from this project", "Rebuild my old Behance project", or "Make a Behance cover".
+```bash
+git clone https://github.com/TuneyLunes/behance-case-study ~/.codex/skills/behance-case-study
+```
 
-## Requirements
+**By hand:** download the [zip](https://github.com/TuneyLunes/behance-case-study/archive/refs/heads/main.zip) and put the folder into your agent's skills folder.
 
-- Python 3.10+ with `pip install playwright pillow` and `playwright install chromium`
-- ffmpeg, for GIFs
-- For upload: an agent that can drive your browser (for example Claude in Chrome). Without it, the skill prepares the files and a click-by-click list.
+### Requirements
+
+- Python 3.10+ with `pip install playwright pillow` and `playwright install chromium`. The agent can install these for you if you allow it.
+- ffmpeg, for GIFs.
+- For the upload: an agent that can drive your browser, for example Claude in Chrome. Without it, the skill prepares every file and a click-by-click list.
 
 ## Files
 
@@ -69,8 +103,12 @@ scripts/covers_shot.py       shoot covers, preview them in your grid
 
 ## Limits
 
-- Behance has no public API. The upload works through the editor page and may break when Behance changes it. If it does, the skill still prepares every file and you upload by hand.
+- Behance has no public API. The upload goes through the editor page and may break when Behance changes it. The files are ready either way, and you can upload them by hand.
 - Use your own work only. The skill does not use stock mockups or other designers' images.
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/TuneyLunes/behance-case-study/issues/new/choose). If the skill helped you, a star helps other designers find it.
 
 ## License
 

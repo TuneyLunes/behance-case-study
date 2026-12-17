@@ -1,0 +1,10 @@
+{
+  "name": "behance-case-study",
+  "description": "Turn a design project into a Behance case study: story, 4:3 frames in code, GIFs, a photo cover, field texts, and upload through the Behance editor.",
+  "version": "1.0.0",
+  "author": { "name": "Alexey Borodin", "url": "https://logo-rostov.ru/skill-behance" },
+  "homepage": "https://logo-rostov.ru/skill-behance",
+  "repository": "https://github.com/TuneyLunes/behance-case-study",
+  "license": "MIT",
+  "keywords": ["behance", "portfolio", "case-study", "design", "skill"]
+}

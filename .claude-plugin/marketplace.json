@@ -1,0 +1,11 @@
+{
+  "name": "logo-rostov",
+  "owner": { "name": "Alexey Borodin", "url": "https://logo-rostov.ru" },
+  "plugins": [
+    {
+      "name": "behance-case-study",
+      "source": "./",
+      "description": "Turn a design project into a Behance case study: story, 4:3 frames in code, GIFs, a photo cover, field texts, and upload through the Behance editor."
+    }
+  ]
+}

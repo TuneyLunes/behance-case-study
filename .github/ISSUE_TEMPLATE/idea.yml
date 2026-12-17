@@ -1,0 +1,11 @@
+name: Idea
+description: Something the skill could do better
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would help you, and on which kind of project.
+    validations:
+      required: true

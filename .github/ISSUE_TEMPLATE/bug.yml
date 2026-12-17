@@ -1,0 +1,32 @@
+name: Something does not work
+description: A step of the skill fails or gives a wrong result
+labels: [bug]
+body:
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step
+      options:
+        - Questions and story
+        - Frames (HTML page)
+        - Slicing or check (slice.py)
+        - GIF (gif.py)
+        - Cover
+        - Upload to Behance
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and system
+      placeholder: Claude Code 2.x on macOS, Codex on Windows...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked the agent, what it did, and the error text if there is one. Please remove private client data.
+    validations:
+      required: true
