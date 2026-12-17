@@ -87,6 +87,7 @@ git clone https://github.com/TuneyLunes/behance-case-study ~/.codex/skills/behan
 ### Requirements
 
 - Python 3.10+ with `pip install playwright pillow` and `playwright install chromium`. The agent can install these for you if you allow it.
+- `python scripts/check_setup.py` shows what is installed and what is missing.
 - ffmpeg, for GIFs.
 - For the upload: an agent that can drive your browser, for example Claude in Chrome. Without it, the skill prepares every file and a click-by-click list.
 
@@ -99,10 +100,12 @@ references/behance-upload.md the editor's traps and the upload order
 templates/case-starter.html  frames, language switch, typographer, animation hook
 templates/cover-starter.html covers at 2134×1669
 templates/TEXTS.md           title, description, tags
+examples/rta-TEXTS.md        the same, filled for a published case
 scripts/slice.py             slice frames, or check the page
 scripts/resize_for_upload.py 1920 px JPEG for upload
 scripts/gif.py               GIF from an animated frame
 scripts/covers_shot.py       shoot covers, preview them in your grid
+scripts/check_setup.py       check Python, Playwright, Chromium and ffmpeg
 ```
 
 ## Limits

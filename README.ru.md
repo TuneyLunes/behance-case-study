@@ -83,6 +83,7 @@ git clone https://github.com/TuneyLunes/behance-case-study ~/.codex/skills/behan
 ### Что нужно
 
 - Python 3.10+, `pip install playwright pillow` и `playwright install chromium`. Агент поставит их сам, если разрешите.
+- `python scripts/check_setup.py` покажет, что уже стоит, а чего не хватает.
 - ffmpeg для гифок.
 - Для загрузки — агент, который умеет управлять вашим браузером (например, Claude in Chrome). Без этого скилл подготовит файлы и пошаговый список, загрузите сами.
 

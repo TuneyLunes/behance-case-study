@@ -6,7 +6,7 @@ metadata:
   author: Alexey Borodin
   author_url: https://logo-rostov.ru/skill-behance
   source: https://github.com/TuneyLunes/behance-case-study
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Behance case study
@@ -58,6 +58,8 @@ Text rules:
 
 ## 3. Laying out the frames
 
+Before the first frame, run `python scripts/check_setup.py`. It checks Python, Pillow, Playwright with its Chromium and ffmpeg, and prints the command for anything missing. Install only with the author's permission.
+
 - Each frame is `<section class="plate" data-slice="NN-name">` with `aspect-ratio: 4/3; container-type: inline-size`. All sizes are in `cqw`, so a frame scales like a picture.
 - Languages: `<span lang="xx">` pairs and a switch; `?lang=en` picks the language and `?slice=1` hides the floating buttons.
 - Typography: a headline face that fits the project, a quiet text face, `text-wrap: balance/pretty`, `font-variant-numeric: lining-nums`. The starter has a small typographer script: non-breaking space after short words and before dashes, a thin space in "3 000", no single word on the last line.
@@ -96,6 +98,7 @@ Read `references/covers.md` before making one. In short:
 - A text block at the end: link to the live case and contacts.
 - 10 tags, 3 categories, tools.
 - English for Behance; the author's language for Dprofile or a local site.
+- A filled example from a published case: `examples/rta-TEXTS.md`.
 
 ## 7. Upload
 
