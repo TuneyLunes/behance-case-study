@@ -27,10 +27,18 @@
 
 Сначала агент задаст несколько вопросов: что показать, какая была ваша роль, с чего начался проект. Потом соберёт страницу кейса и покажет её вам. На Behance ничего не уйдёт без вашего слова.
 
-## Примеры
+## Кейсы, собранные по нему
 
-- **AKSI MEADERY**, этикетки медовухи: старый проект со стоковыми мокапами, пересобранный на том же месте. [Смотреть на Behance](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design)
-- **РТА**, брендбук агрокомпании. [Смотреть на Behance](https://www.behance.net/gallery/259994709/RTA)
+Четыре разных проекта, каждый — полный кейс на Behance. Нажмите на картинку, чтобы открыть.
+
+| | |
+|---|---|
+| [![AKSI MEADERY](docs/example-aksi-cover.jpg)](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design) | [![РТА](docs/example-rta.jpg)](https://www.behance.net/gallery/259994709/RTA) |
+| **[AKSI MEADERY](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design)**: этикетки медовухи. Старый проект со стоковыми мокапами, пересобран на том же месте с гифками и обложкой-фото | **[РТА](https://www.behance.net/gallery/259994709/RTA)**: логотип и брендбук агрокомпании |
+| [![MAXWELL Sim Racing](docs/example-maxwell.jpg)](https://www.behance.net/gallery/258102965/MAXWELL-Sim-Racing-Brand-Identity) | [![190 000](docs/example-190000.jpg)](https://www.behance.net/gallery/257563709/190-000-a-mobile-RPG-built-with-a-studio-of-AI-agents) |
+| **[MAXWELL Sim Racing](https://www.behance.net/gallery/258102965/MAXWELL-Sim-Racing-Brand-Identity)**: фирменный стиль клуба симрейсинга, от логотипа до симуляторов, мерча и сайтов | **[190 000](https://www.behance.net/gallery/257563709/190-000-a-mobile-RPG-built-with-a-studio-of-AI-agents)**: мобильная RPG; в кейсе интерфейс игры, арт и то, как она сделана |
+
+![Кадры кейса AKSI MEADERY](docs/example-aksi-frames.jpg)
 
 ## Что делает агент
 

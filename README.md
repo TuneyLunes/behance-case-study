@@ -27,18 +27,22 @@ Other ways are under [Install](#install).
 
 The agent asks a few questions first (what to show, your role, how the project started), then builds the case page and shows it to you. Nothing goes to Behance until you say so.
 
-## What you get
+## Cases built with it
+
+Four projects of different kinds, each one a full case on Behance. Click a picture to open it.
 
 | | |
 |---|---|
-| ![AKSI MEADERY cover](docs/example-aksi-cover.jpg) | ![Flavours GIF](docs/example-aksi-flavours.gif) |
-| **A photo cover** at 2134×1669, checked in your portfolio grid | **GIFs** that play inline and loop on Behance |
+| [![AKSI MEADERY](docs/example-aksi-cover.jpg)](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design) | [![RTA](docs/example-rta.jpg)](https://www.behance.net/gallery/259994709/RTA) |
+| **[AKSI MEADERY](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design)**: mead labels. An old project with stock mockups, rebuilt in place with GIFs and a photo cover | **[RTA](https://www.behance.net/gallery/259994709/RTA)**: logo and brand book for an agricultural company |
+| [![MAXWELL Sim Racing](docs/example-maxwell.jpg)](https://www.behance.net/gallery/258102965/MAXWELL-Sim-Racing-Brand-Identity) | [![190 000](docs/example-190000.jpg)](https://www.behance.net/gallery/257563709/190-000-a-mobile-RPG-built-with-a-studio-of-AI-agents) |
+| **[MAXWELL Sim Racing](https://www.behance.net/gallery/258102965/MAXWELL-Sim-Racing-Brand-Identity)**: brand identity for a sim racing club, from the logo to rigs, merch and websites | **[190 000](https://www.behance.net/gallery/257563709/190-000-a-mobile-RPG-built-with-a-studio-of-AI-agents)**: a mobile RPG; the case shows the game UI, the art and how it was made |
 
 ![Frames of the AKSI MEADERY case](docs/example-aksi-frames.jpg)
 
-Live results:
-- **AKSI MEADERY**, mead labels: an old project with stock mockups, rebuilt in place. [See it on Behance](https://www.behance.net/gallery/158172037/AKSI-MEADERY-mead-label-design)
-- **RTA**, brand book for an agricultural company. [See it on Behance](https://www.behance.net/gallery/259994709/RTA)
+GIFs play inline and loop on Behance:
+
+![Flavours GIF from the AKSI MEADERY case](docs/example-aksi-flavours.gif)
 
 ## What the agent does
 
